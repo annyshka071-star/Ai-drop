@@ -1,0 +1,5 @@
+import { Product } from './types/models';
+export const products: Product[] = [
+{id:1,title:'Smart Posture AI Corrector',description:'Wearable posture trainer with companion AI coaching.',price:79,supplierPrice:28,margin:51,category:'Wellness Tech',image:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80',aiScore:92,rating:4.8,reviews:1240,stock:320,supplier:'Spocket',trend:'Hot Product'},
+{id:2,title:'Auto Foam Pet Groomer',description:'Self-cleaning pet grooming brush for viral pet niches.',price:49,supplierPrice:16,margin:33,category:'Pets',image:'https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=900&q=80',aiScore:86,rating:4.6,reviews:830,stock:510,supplier:'Printful',trend:'Hot Product'},
+{id:3,title:'Minimalist MagSafe Travel Dock',description:'Foldable charging dock for phones, watches, and earbuds.',price:69,supplierPrice:25,margin:44,category:'Mobile Accessories',image:'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=900&q=80',aiScore:78,rating:4.5,reviews:642,stock:180,supplier:'Spocket',trend:'Good Opportunity'}];
