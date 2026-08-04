@@ -1,0 +1,1 @@
+{"name":"ai-drop-commerce","private":true,"version":"1.0.0","workspaces":["apps/*","packages/*"],"scripts":{"dev":"docker compose up --build","lint":"npm run lint -w apps/web","typecheck":"npm run typecheck -w apps/web","test":"npm run test -w apps/api","format":"prettier --write ."},"devDependencies":{"prettier":"^3.3.3"}}

@@ -1,0 +1,2 @@
+import type { MetadataRoute } from 'next';import { products } from '@/lib/catalog';import { site } from '@/lib/seo';
+export default function sitemap():MetadataRoute.Sitemap{const routes=['','/catalog','/cart','/checkout','/account','/admin','/blog','/faq','/contacts','/legal/privacy','/legal/terms'];return[...routes.map(r=>({url:`${site.url}${r}`,lastModified:new Date()})),...products.map(p=>({url:`${site.url}/product/${p.slug}`,lastModified:new Date()}))]}
