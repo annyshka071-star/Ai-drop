@@ -1,0 +1,5 @@
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE TABLE users (id uuid PRIMARY KEY DEFAULT uuid_generate_v4(), email text UNIQUE NOT NULL, password_hash text NOT NULL, role text NOT NULL DEFAULT 'customer', two_factor_enabled boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE suppliers (id uuid PRIMARY KEY DEFAULT uuid_generate_v4(), name text NOT NULL, api_type text NOT NULL, credentials_ref text NOT NULL, active boolean NOT NULL DEFAULT true);
+CREATE TABLE products (id uuid PRIMARY KEY DEFAULT uuid_generate_v4(), supplier_id uuid REFERENCES suppliers(id), slug text UNIQUE NOT NULL, title text NOT NULL, description text NOT NULL, brand text, price numeric(12,2) NOT NULL, old_price numeric(12,2), stock integer NOT NULL DEFAULT 0, metadata jsonb NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE orders (id uuid PRIMARY KEY DEFAULT uuid_generate_v4(), user_id uuid REFERENCES users(id), status text NOT NULL, currency text NOT NULL, total numeric(12,2) NOT NULL, delivery jsonb NOT NULL, payment jsonb NOT NULL, audit jsonb NOT NULL DEFAULT '[]');

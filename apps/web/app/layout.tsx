@@ -1,0 +1,3 @@
+import './globals.css';import type { Metadata } from 'next';import { Inter } from 'next/font/google';import { Header } from '@/components/Header';import { site } from '@/lib/seo';
+const inter=Inter({subsets:['latin','cyrillic'],display:'swap'});export const metadata:Metadata={metadataBase:new URL(site.url),title:site.name,description:site.description};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body className={inter.className}><Header/>{children}<footer className="mx-auto max-w-7xl px-4 py-12 text-sm text-white/50">© 2026 AiDrop Commerce · Payments, delivery, AI SEO and supplier automation ready.</footer></body></html>}
